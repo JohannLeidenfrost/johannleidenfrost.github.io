@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Article 1</title>
+    <title id="page-title">Article</title>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/scripts/markdownLoader.js"></script>
     <style>
         body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 20px; }
     </style>
 </head>
 <body>
 
-    <h1 id="title"></h1>
     <div id="content">Loading...</div>
 
     <script>
-        async function loadMarkdown() {
-            const response = await fetch('multi_object_tracking.md'); // Load the Markdown file
-            const text = await response.text();
-            document.getElementById('content').innerHTML = marked.parse(text);
-        }
+        // Automatically load the markdown file based on the URL
+        const params = new URLSearchParams(window.location.search);
+        const path = params.get('md');  // Markdown file path
 
-        loadMarkdown();
+        if (path) {
+            loadMarkdown(path);
+        }
     </script>
 
 </body>
