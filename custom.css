@@ -1,0 +1,32 @@
+/* custom.css */
+
+/* Centering all content inside the notebook */
+div.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Center content inside individual cells (code, markdown, output) */
+div.cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Optional: Centering the code cells too */
+div.input_area {
+    text-align: center;
+}
+
+/* Optional: Make sure outputs are also centered */
+div.output_area {
+    text-align: center;
+}
+
+/* You can also control the width of the cells if needed */
+div.cell {
+    width: 80%;
+    max-width: 1000px;
+}

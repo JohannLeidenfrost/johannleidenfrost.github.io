@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Jupyter Notebook</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;  /* Changed to flex-start for alignment */
+            flex-direction: column;
+        }
+        /* Remove any overflow restrictions */
+        .output_area, .input_area {
+            width: 100%;
+            text-align: center;
+            overflow: visible !important;  /* Ensure overflow is visible */
+        }
+    
+        /* Ensure the content within cells can expand freely */
+        .cell {
+            width: 100%;
+            max-width: none;  /* Allow cells to expand fully */
+            height: auto !important;  /* Allow cells to expand with content */
+            overflow: visible !important;  /* Prevent internal scrolling */
+            padding: 10px;
+        }
+    
+        /* Optional: Limit the width of the entire content */
+        .container iframe {
+            width: 100%;
+            height: 100vh;  /* Make sure the iframe takes full height of the page */
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Embed the notebook content here -->
+        <iframe src="transformers.html" width="100%" height="100%" style="border:none;"></iframe>
+    </div>
+
+</body>
+</html>
