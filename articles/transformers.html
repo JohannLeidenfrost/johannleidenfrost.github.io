@@ -7517,12 +7517,71 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Why-Do-Transformers-Work?">Why Do Transformers Work?<a class="anchor-link" href="#Why-Do-Transformers-Work?">¶</a></h1><p>Transformers are an architecture that has revolutionised the field of natural language processing and is the backbone for generative AI tools like ChatGPT. In my Deep Learning class at Imperial College London, we learned about transformers, but mostly from a mechanistic perspective, i.e. what is the architecture, how many parameters are there, and the number of FLOPS for a forward and backward pass. However, while I understood how the attention mechanism works and am fairly comfortable with its interpretation, I did not understand this: Why are transformers so good?</p>
+<h1 id="Why-Do-Transformers-Work?">Why Do Transformers Work?<a class="anchor-link" href="#Why-Do-Transformers-Work?">¶</a></h1><h2 id="Introduction">Introduction<a class="anchor-link" href="#Introduction">¶</a></h2><p>Transformers are an architecture that has revolutionised the field of natural language processing and is the backbone for generative AI tools like ChatGPT. In my Deep Learning class at Imperial College London, we learned about transformers, but mostly from a mechanistic perspective, i.e. what is the architecture, how many parameters are there, and the number of FLOPS for a forward and backward pass. However, while I understood how the attention mechanism works and am fairly comfortable with its interpretation, I did not understand this: Why are transformers so good?</p>
 <p>So, I decided it would make sense to read some papers on this topic. A strong way to start is to understand how transformers are able to approximate any sequence-to-sequence function. This is what the paper "Are transformers universal approximators of sequence-to-sequence functions?" by Yun et al. (2019) covers. Here, I'll cover how this paper works by first giving an intuitive overview and then going into detail on the individual proofs. But first, let's cover the basics.</p>
-<h2 id="Background">Background<a class="anchor-link" href="#Background">¶</a></h2><p>A Transformer block is a sequence-to-sequence function mapping $\mathbb{R}^{d \times n}$ to $\mathbb{R}^{d \times n}$. It consists of two layers: a self-attention layer and a token-wise feed-forward layer, with both layers having a skip connection. More concretely, for an input $\mathbf{X} \in \mathbb{R}^{d \times n}$ consisting of $d$-dimensional embeddings of $n$ tokens, a Transformer block with multiplicative or dot-product attention (Luong et al., 2015) consists of the following two layers$^1$:</p>
-<p>$$
-\text{Attn}(\mathbf{X}) = \mathbf{X} + \sum_{i=1}^{h} \mathbf{W}_O^i \mathbf{V}^i \sigma((\mathbf{W}_K^i)^\top \mathbf{X} \mathbf{W}_Q^i \mathbf{X}) \quad (1)
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb023b89">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Background">Background<a class="anchor-link" href="#Background">¶</a></h2><p>A Transformer is a model that gets as input $n$ tokens, each with $d$ features. An example here could be the sentence "I love dogs" where "I", "love", and "dogs" could be the tokens, each being assigned a $d$-dimensional vector. Let's denote the input as $\mathbf{X} \in \mathbb{R}^{d \times n}$ where each column is the d-dimensional feature vector belonging to a token. The transformer maps $\mathbf{X}$ from $\mathbb{R}^{d \times n}$ to $\mathbb{R}^{d \times n}$. It consists of an attention layer and a feedforward layer.</p>
+<h3 id="Transformer-Blocks">Transformer Blocks<a class="anchor-link" href="#Transformer-Blocks">¶</a></h3><p>In the paper, Yun et al. define a transformer block mathematically as:
+$$
+\begin{align*}
+\text{Attn}(\mathbf{X}) &amp;= \mathbf{X} + \sum_{i=1}^{h} \mathbf{W}_O^i \mathbf{V}^i \sigma[(\mathbf{W}_K^i \mathbf{X})^T \mathbf{W}_Q^i \mathbf{X}] \\
+\text{FF}(\mathbf{X}) &amp;= \text{Attn}(\mathbf{X}) + \mathbf{W}_2 \cdot \text{ReLU}(\mathbf{W}_1 \cdot \text{Attn}(\mathbf{X}) + \mathbf{b}_1 \mathbf{1}_n^T) + \mathbf{b}_2 \mathbf{1}_n^T
+\end{align*}
 $$</p>
+<p>with $\mathbf{W}_O^i \in \mathbb{R}^{d \times m}$, $\mathbf{W}_V^i, \mathbf{W}_K^i, \mathbf{W}_Q^i \in \mathbb{R}^{m \times d}$, $\mathbf{W}_2 \in \mathbb{R}^{d \times r}$, $\mathbf{W}_1 \in \mathbb{R}^{r \times d}$, $\mathbf{b}_2 \in \mathbb{R}^{d}$, and $\mathbf{b}_1 \in \mathbb{R}^{r}$. $\text{FF}(\mathbf{X})$ is the output of the Transformer block. $h$ is the number of heads in the attention layer and $m$ is the width of each head. $r$ is the size of the hidden of the feed-forward layer. Note that, for simplicity, they have omitted the layer normalisation that is normally part of a Transformer block as originally defined in (Vaswani et al., 2017).</p>
+<p>Given this, they write a transformer block as $t^{h,m,r} : \mathbb{R}^{d \times n} \rightarrow \mathbb{R}^{d \times n}$ with an attention layer having $h$ heads each of width $m$ and a feed-forward layer of size $r$.</p>
+<h3 id="Transformer-Networks">Transformer Networks<a class="anchor-link" href="#Transformer-Networks">¶</a></h3><p>They also define Transformer networks as compositions of transformer blocks:
+\begin{align*}
+\mathcal{T}^{h,m,r} := \{g : \mathbb{R}^{d \times n} \rightarrow \mathbb{R}^{d \times n} \mid g \text{ is a composition of Transformer blocks } t^{h,m,r}_s \}.
+\end{align*}</p>
+<h3 id="Permutation-Equivariance-of-Transformer-Networks">Permutation Equivariance of Transformer Networks<a class="anchor-link" href="#Permutation-Equivariance-of-Transformer-Networks">¶</a></h3><p>It can be shown that $\mathcal{t}^{h,m,r}(\mathbf{X}\mathbf{P}) = \mathcal{t}^{h,m,r}(\mathbf{X})\mathbf{P}$ where $\mathbf{P}$ is a permutation matrix that permutes the columns of $\mathbf{X}$. This means that Transformer blocks (and by extension Transformer networks) are permutation equivariant, meaning their output is permuted the same way the input is (Yun et al., 2019). For convenience's sake, all the formulas in this section are reproduced exactly from the paper.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec637e2c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Understanding-the-Paper">Understanding the Paper<a class="anchor-link" href="#Understanding-the-Paper">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b9958e8c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="To-Do">To Do<a class="anchor-link" href="#To-Do">¶</a></h2><ol>
+<li>Write another article just about attention (which I can reference)</li>
+<li>Prove the equivariance of transformer blocks</li>
+<li>Add prerequisites</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89407b02">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="References">References<a class="anchor-link" href="#References">¶</a></h2><p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł. and Polosukhin, I., 2017. <em>Attention is all you need</em>. Advances in Neural Information Processing Systems, 30.</p>
+<p>Yun, C., Bhojanapalli, S., Rawat, A.S., Reddi, S.J. and Kumar, S., 2019. <em>Are transformers universal approximators of sequence-to-sequence functions?</em> arXiv preprint arXiv:1912.10077.</p>
 </div>
 </div>
 </div>
