@@ -7517,8 +7517,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Why-Do-Transformers-Work?">Why Do Transformers Work?<a class="anchor-link" href="#Why-Do-Transformers-Work?">¶</a></h1><h2 id="Introduction">Introduction<a class="anchor-link" href="#Introduction">¶</a></h2><p>Transformers are an architecture that has revolutionised the field of natural language processing and is the backbone for generative AI tools like ChatGPT. In my Deep Learning class at Imperial College London, we learned about transformers, but mostly from a mechanistic perspective, i.e. what is the architecture, how many parameters are there, and the number of FLOPS for a forward and backward pass. However, while I understood how the attention mechanism works and am fairly comfortable with its interpretation, I did not understand this: Why are transformers so good?</p>
-<p>So, I decided it would make sense to read some papers on this topic. A strong way to start is to understand how transformers are able to approximate any sequence-to-sequence function. These are functions that take sequences as inputs and that output sequences as well. The paper "Are transformers universal approximators of sequence-to-sequence functions?" by Yun et al. (2019) covers this topic. Here, I'll show how this paper works by first giving an intuitive overview and then going into detail on the individual proofs. But first, let's cover the basics.</p>
+<h1 id="Why-Do-Transformers-Work?">Why Do Transformers Work?<a class="anchor-link" href="#Why-Do-Transformers-Work?">¶</a></h1><h2 id="Introduction">Introduction<a class="anchor-link" href="#Introduction">¶</a></h2><p>Transformers are an architecture that has revolutionised the field of natural language processing and is the backbone for generative AI tools like ChatGPT. This made me wonder: why are Transformers so good?</p>
+<p>One way to understand what Transformers are doing is to understand how they are able to approximate any sequence-to-sequence function. These are functions that take sequences as input and that output sequences as well. The paper "Are Transformers universal approximators of sequence-to-sequence functions?" by Yun et al. (2019) covers this topic. Here, I will describe in detail how this paper proves that Transformers are universal sequence-to-sequence function approximators.</p>
 </div>
 </div>
 </div>
@@ -7529,7 +7529,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Background">Background<a class="anchor-link" href="#Background">¶</a></h2><p>A Transformer is a model that gets as input $n$ tokens, each with $d$ features. An example here could be the sentence "I love dogs" where "I", "love", and "dogs" could be the tokens, each being assigned a $d$-dimensional vector. Let's denote the input as $\mathbf{X} \in \mathbb{R}^{d \times n}$ where each column is the d-dimensional feature vector belonging to a token. The transformer maps $\mathbf{X}$ from $\mathbb{R}^{d \times n}$ to $\mathbb{R}^{d \times n}$. It consists of an attention layer and a feedforward layer.</p>
+<h2 id="Background">Background<a class="anchor-link" href="#Background">¶</a></h2><p>A Transformer is a model that takes as input $n$ tokens, each with $d$ features. An example here could be the sentence "I love dogs" where "I", "love", and "dogs" could be the tokens, each being assigned a $d$-dimensional vector. Let's denote the input as $\mathbf{X} \in \mathbb{R}^{d \times n}$ where each column is the d-dimensional feature vector belonging to a token. The transformer maps $\mathbf{X}$ from $\mathbb{R}^{d \times n}$ to $\mathbb{R}^{d \times n}$. It consists of an attention layer and a feedforward layer.</p>
 <h3 id="Transformer-Blocks">Transformer Blocks<a class="anchor-link" href="#Transformer-Blocks">¶</a></h3><p>In the paper, Yun et al. define a transformer block mathematically as:
 $$
 \begin{align*}
@@ -7554,8 +7554,8 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Goal-of-The-Proof">Goal of The Proof<a class="anchor-link" href="#Goal-of-The-Proof">¶</a></h2><p>The goal of this proof is to show that Transformer networks can approximate any continuous, permutation equivariant function from $\mathbb{R}^{d \times n}$ to $\mathbb{R}^{d \times n}$ with compact support arbitrarily well. Let $\mathcal{F_{PE}}$ be the class of such functions, i.e. the target function class. Permutation equivariance is necessary because Transformer networks are permutation equivariant, so they can only approximate permutation equivariant functions <sup><a href="#footnote-1">1</a></sup>. A function with compact support is zero outside of a compact set. Since we are dealing with $\mathbb{R}^{d \times n}$, a compact set is a set that is closed and bounded. The set $A$ is bounded if, for all $\mathbf{X}$ in $A$, the absolute value of each element of $\mathbf{X}$ is less than some finite number. A set is closed if it contains all of its boundary points, so $[0, 1]$ is closed, but $[0, 1)$ is not closed because it does not contain 1.</p>
-<div id="footnote-1">[1] This limitation can be overcome by adding so-called positional embeddings to the inputs -- these embeddings allow the Transformer to recognise the order of the inputs. The paper also covers a proof of how this allows Transformer networks to approximate functions that are not permutation equivariant.</div>
+<h2 id="Goal-of-The-Proof">Goal of The Proof<a class="anchor-link" href="#Goal-of-The-Proof">¶</a></h2><p>The goal of this proof is to show that Transformer networks can approximate any continuous, permutation equivariant function from $\mathbb{R}^{d \times n}$ to $\mathbb{R}^{d \times n}$ with compact support arbitrarily well. Let $\mathcal{F_{PE}}$ be the class of such functions, i.e. the target function class. Permutation equivariance is necessary because Transformer networks are permutation equivariant, so they can only approximate permutation equivariant functions <sup><a href="#footnote-1">1</a></sup>. A function with compact support is zero outside of a compact set. Since we are dealing with $\mathbb{R}^{d \times n}$, a compact set is a set that is closed and bounded. The set $A$ is bounded if, for all $\mathbf{X}$ in $A$, the absolute value of each element of $\mathbf{X}$ is less than some finite number. A set is closed if it contains all of its boundary points, so $[0, 1]$ is closed, but $[0, 1)$ is not closed because it does not contain 1 (Yun et al., 2019).</p>
+<div id="footnote-1">[1] This limitation can be overcome by adding so-called positional embeddings to the inputs -- these embeddings allow the Transformer to recognise the order of the inputs. The paper also covers a proof of how this allows Transformer networks to approximate functions that are not permutation equivariant (Yun et al., 2019).</div>
 </div>
 </div>
 </div>
@@ -7571,7 +7571,7 @@ $$</p>
 <li>Show that any function in $\overline{\mathcal{F_{PE}}}$ can be approximated arbitrarily well by a <em>modified</em> Transformer network made up of <em>modified</em> Transformer blocks that use hardmax in the attention layer and different activation functions.</li>
 <li>Show that any <em>modified</em> Transformer network can be approximated arbitrarily well by a Transformer network made up of the original Transformer blocks as defined in the background section.</li>
 </ol>
-<p>Then, if the original Transformer networks can approximate any <em>modified</em> Transformer network, which can approximate any function in $\overline{\mathcal{F_{PE}}}$, which can approximate any function in $\mathcal{F_{PE}}$, then original Transformer networks can approximate any function in $\mathcal{F_{PE}}$.</p>
+<p>Then, if the original Transformer networks can approximate any <em>modified</em> Transformer network, which can approximate any function in $\overline{\mathcal{F_{PE}}}$, which can approximate any function in $\mathcal{F_{PE}}$, then original Transformer networks can approximate any function in $\mathcal{F_{PE}}$ (Yun et al., 2019).</p>
 </div>
 </div>
 </div>
@@ -7582,7 +7582,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Understanding-the-Paper">Understanding the Paper<a class="anchor-link" href="#Understanding-the-Paper">¶</a></h2>
+<h2 id="Step-1:-$%5Coverline%7B%5Cmathcal%7BF_%7BPE%7D%7D%7D$-to-$%5Cmathcal%7BF_%7BPE%7D%7D$">Step 1: $\overline{\mathcal{F_{PE}}}$ to $\mathcal{F_{PE}}$<a class="anchor-link" href="#Step-1:-$%5Coverline%7B%5Cmathcal%7BF_%7BPE%7D%7D%7D$-to-$%5Cmathcal%7BF_%7BPE%7D%7D$">¶</a></h2>
 </div>
 </div>
 </div>
@@ -7597,6 +7597,7 @@ $$</p>
 <li>Write another article just about attention (which I can reference)</li>
 <li>Prove the equivariance of transformer blocks</li>
 <li>Add prerequisites</li>
+<li>Add proof about positional encodings and how they allow for truly universal function approximation.</li>
 </ol>
 </div>
 </div>
