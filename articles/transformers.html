@@ -7607,7 +7607,7 @@ Now, we can define $\overline{\mathcal{F}}_\mathcal{PE}(\delta)$:</p>
 This means that a function in $\overline{\mathcal{F}}_\mathcal{PE}(\delta)$ is a piece-wise function where each piece is constant within each cube associated with each possible element in the grid (Yun et al., 2019).</p>
 <p>You might wonder why we restrict our grid to values between 0 and 1 when aiming to prove that Transformer networks can approximate any continuous permutation-equivariant sequence-to-sequence function with compact support. The reason is that, by the definition of compact support, we can—without loss of generality—translate and rescale the domain of our target function so that its support lies entirely within the interval $[0, 1]$. If the Transformer network can approximate this function with a translated and rescaled support, it can also do it for the original function. This simplification allows us to work on a fixed, bounded domain without affecting the generality of our result (Yun et al., 2019).</p>
 <p>We want to prove: For any $\epsilon \in \mathbb{R}$ and any given $f \in \mathcal{F}_{PE}$ and $1 \leq p &lt; \infty$, one can find a $\delta^* &gt; 0$ such that there exists $\overline{f} \in \overline{\mathcal{F}}_{PE}(\delta^*)$ which satisfies $d_p(f, \overline{f}) \leq \epsilon/3$.</p>
-<p>We know that f is continuous, so we can say that ...</p>
+<p>Compact support (closed and bounded), so there is a minimum delta, so it is UNIFORMLY continuous, so we can use the definition of uniform continuity, and so on.</p>
 </div>
 </div>
 </div>
