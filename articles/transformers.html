@@ -7620,6 +7620,60 @@ These equalities again follow from the definition of $\overline{f}$ (Yun et al.,
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e19f149">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Step-2:-Modified-Transformers-to-$%5Coverline%7B%5Cmathcal%7BF%7D%7D_%5Cmathcal%7BPE%7D$">Step 2: <em>Modified</em> Transformers to $\overline{\mathcal{F}}_\mathcal{PE}$<a class="anchor-link" href="#Step-2:-Modified-Transformers-to-$%5Coverline%7B%5Cmathcal%7BF%7D%7D_%5Cmathcal%7BPE%7D$">¶</a></h2><p>This proof is done in three stages:</p>
+<ol>
+<li>A series of feed-forward layers in the modified Transformer network can convert each element in an input $\mathbf{X} \in \mathbb{R}^{d \times n}$ to take one of the values in the set $\{-\delta^{-nd}, 0, \delta, \dots, 1-\delta\}^{d \times n}$. This means the input gets quantised to become an element $\mathbf{L}$ of the extended grid $\mathbb{G}_{\delta}^{+} := \{-\delta^{-nd}, 0, \delta, \dots, 1-\delta\}^{d \times n}$.</li>
+<li>A series of self-attention layers can be used to make a so-called contextual mapping $q$ that maps any two extended grid elements $\mathbf{L, L'}$ that are not permutations of one another to different outputs, i.e. $q(\mathbf{L})$ and $q(\mathbf{L}')$ are distinct.</li>
+<li>A series of feed-forward layers can again be used to convert $q(\mathbf{L})$ to $\bar{f}(\mathbf{X})$ where $\bar{f} \in \bar{\mathcal{F}}_{PE}$.</li>
+</ol>
+<p>Note: The feedforward layers here are not the same as those described in the background section, since those use the outputs of attention layers, thus implementing an alternation of attention and feedforward layers. But all the authors are trying to accomplish here is to achieve compositions of feedforwards and self-attention layers as will be seen in the proof. In the case of a Transformer block as defined in the of alternation with skip connections and ignoring the layer normalisation, the Transformer network with an input $x$ would look like:</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dccae833">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p align="center">
+<img alt="No description has been provided for this image" src="TransformerBlock.png" width="200"/>
+</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d3b3705">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Here, $A(\cdot)$ is the multi-head self-attention layer and $F(\cdot)$ is the pure feedforward layer, meaning
+$A(\mathbf{X}) = \sum_{i=1}^{h} \mathbf{W}_O^i \mathbf{V}^i \sigma[(\mathbf{W}_K^i \mathbf{X})^T \mathbf{W}_Q^i \mathbf{X}]$ and
+$\text{F}(\mathbf{X}) = \mathbf{W}_2 \cdot \text{ReLU}(\mathbf{W}_1 \cdot \mathbf{X} + \mathbf{b}_1 \mathbf{1}_n^T) + \mathbf{b}_2 \mathbf{1}_n^T$. Due to the skip connections, this structure can also implement compositions made up purely of self-attention layers or purely of feedforward layers. Consider when the model learns to make $F(\mathbf(X) + A(\mathbf{X})) = -\mathbf{X}$, then the output of the multi-head self-attention layer in the second Transformer block becomes $A(A(\mathbf{X}))$. The model could adapt such that there will be an arbitrarily large composition of such multi-head self-attention layers. The same goes for the feedforward layers.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cc354a49">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Stage-1:-Quantisation">Stage 1: Quantisation<a class="anchor-link" href="#Stage-1:-Quantisation">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8dd1da3b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
