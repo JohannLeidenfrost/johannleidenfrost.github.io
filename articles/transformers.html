@@ -7584,7 +7584,7 @@ This will be useful later on (Yun et al, 2019).</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4.-Structure-of-the-Proof">4. Structure of the Proof<a class="anchor-link" href="#4.-Structure-of-the-Proof">¶</a></h2><ol>
 <li>Show that any function in $\mathcal{F_{PE}}$ can be approximated by piecewise constant functions of the function class $\overline{\mathcal{F}}_\mathcal{PE}$ (which will be defined more precisely later on).</li>
-<li>Show that any function in $\overline{\mathcal{F}}_\mathcal{PE}$ can be approximated arbitrarily well by a <em>modified</em> Transformer network made up of <em>modified</em> Transformer blocks that use hardmax in the attention layer and different activation functions.</li>
+<li>Show that any function in $\overline{\mathcal{F}}_\mathcal{PE}$ can be approximated arbitrarily well by a <em>modified</em> Transformer network made up of <em>modified</em> Transformer blocks that use hardmax in the attention layer and different activation functions. The set of allowed activation functions here is denoted as $\Phi$; it contains all piece-wise linear functions with at most three pieces where at least one piece is constant.</li>
 <li>Show that any <em>modified</em> Transformer network can be approximated arbitrarily well by a Transformer network made up of the original Transformer blocks as defined in the background section.</li>
 </ol>
 <p>Then, if the original Transformer networks can approximate any <em>modified</em> Transformer network, which can approximate any function in $\overline{\mathcal{F}}_\mathcal{PE}$, which can approximate any function in $\mathcal{F_{PE}}$, then original Transformer networks can approximate any function in $\mathcal{F_{PE}}$ (Yun et al., 2019).</p>
@@ -7634,7 +7634,7 @@ These equalities again follow from the definition of $\overline{f}$ (Yun et al.,
 </ol>
 <p>Note: Let $A(\cdot)$ be the pure multi-head self-attention layer and $F(\cdot)$ the pure feedforward layer, meaning
 $A(\mathbf{X}) = \sum_{i=1}^{h} \mathbf{W}_O^i \mathbf{V}^i \sigma[(\mathbf{W}_K^i \mathbf{X})^T \mathbf{W}_Q^i \mathbf{X}]$ and
-$\text{F}(\mathbf{X}) = \mathbf{W}_2 \cdot \text{ReLU}(\mathbf{W}_1 \cdot \mathbf{X} + \mathbf{b}_1 \mathbf{1}_n^T) + \mathbf{b}_2 \mathbf{1}_n^T$. These feedforward and attention layers are not the same as those described in the background section, since those already implement the skip connections and because they are defined such that the feedforward layer contains attention layers, thus implementing the alternation of attention and feedforward layers as done in practice. But, in the proofs to follow, the authors are using compositions of pure feedforward layers and pure multi-head self-attention layers. This raises the questions whether this can even be accomplished using the definition of Transformer blocks used in practice (i.e. with alternating attention and feedforward layers). In the case of a Transformer block as defined in the case of alternation with skip connections and ignoring the layer normalisation, the Transformer network with an input $\mathbf{X}$ would look like:</p>
+$\text{F}(\mathbf{X}) = \mathbf{W}_2 \cdot \text{ReLU}(\mathbf{W}_1 \cdot \mathbf{X} + \mathbf{b}_1 \mathbf{1}_n^T) + \mathbf{b}_2 \mathbf{1}_n^T$. These feedforward and attention layers are not the same as those described in the background section, since those already implement the skip connections and because they are defined such that the feedforward layer contains attention layers, thus implementing the alternation of attention and feedforward layers as done in practice. But, in the proofs to follow, the authors are using compositions of pure feedforward layers and pure multi-head self-attention layers. This raises the question whether this can even be accomplished using the definition of Transformer blocks used in practice (i.e. with alternating attention and feedforward layers). In the case of a Transformer block as defined in the case of alternation with skip connections and ignoring the layer normalisation, the Transformer network with an input $\mathbf{X}$ would look like:</p>
 </div>
 </div>
 </div>
@@ -7696,7 +7696,8 @@ g_q^{\text{ent}}(t) =
     -\delta^{-nd} &amp; \text{otherwise}.
 \end{cases}
 $
-There exists a function $g_q : \mathbb{R}^{d \times n} \to \mathbb{G}_{\delta}^{+}$ composed of $\frac{d}{\delta} + d$ token-wise feed-forward layers with $r=1$ and activations in $\Phi$, which employs the scalar quantization $g_q^{\text{ent}}$ to each entry of its input (Yun et al., 2019).</p>
+There exists a function $g_q : \mathbb{R}^{d \times n} \to \mathbb{G}_{\delta}^{+}$ composed of $\frac{d}{\delta} + d$ token-wise feed-forward layers with $r=1$ (number of hidden units in the feed-forward layer) and activations in $\Phi$, which employs the scalar quantization $g_q^{\text{ent}}$ to each entry of its input (Yun et al., 2019).</p>
+<p>Recall that $\Phi$ is the set of allowed activation functions where these functions must be piece-wise linear with at most three pieces, and at least one piece is constant. Also recall that $\mathbb{G}_{\delta}^{+} := \{-\delta^{-nd}, 0, \delta, \dots, 1-\delta\}^{d \times n}$ is our extended grid. All we are trying to prove here is that there exists a composition of feedforward layers that uses the quantisation map $g_q^{ent}$ to map its $d \times n$-dimensional input onto the grid $\mathbb{G}_{\delta}^{+}$.</p>
 </div>
 </div>
 </div>
@@ -7707,7 +7708,26 @@ There exists a function $g_q : \mathbb{R}^{d \times n} \to \mathbb{G}_{\delta}^{
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Proof">Proof<a class="anchor-link" href="#Proof">¶</a></h4>
+<h4 id="Proof">Proof<a class="anchor-link" href="#Proof">¶</a></h4><p>The proof works by applying a series of feed-forward layers that, together, quantise the first row of the input. This can be repeated for each row, achieving the desired quantisation for all rows.</p>
+<p>Let $\mathbf{X}$ be the input and $e^{(k)}$ be the $k$'th standard basis vector of $\mathbb{R^d}$. We apply the following layer to it:</p>
+<p>$
+\mathbf{Z} \mapsto \mathbf{Z} + e^{(1)} \phi((e^{(1)})^T \mathbf{Z}), \quad \phi(t) =
+\begin{cases}
+-\delta^{-nd} &amp; \text{if } t &lt; 0 \text{ or } t \geq 1, \\
+0 &amp; \text{otherwise.}
+\end{cases}
+$</p>
+<p>$(e^{(1)})^T \mathbf{Z}$ extracts the first row from the input $\mathbf{Z}$. We apply $\phi$ to each entry $z$ in the first row of $\mathbf{Z}$. If $z &lt; 0$ or $z &gt;= 1$, $\phi$ sets it to $-z - \delta^{-nd}$. Otherwise, it is set to 0. Let $c = \phi((e^{(1)})^T \mathbf{Z})$ be the "converted" first row of $\mathbf{Z}$. Then, we do $e^{(1)}c$, the result of which is a matrix of the same dimensions as $\mathbf{Z}$ where the first row is equal to $c$. Then, we add $\mathbf{Z}$ back to this matrix, which leaves all rows except the first unchanged, and within the first row it leaves those entries that are in the interval $[0, 1)$ unchanged, but subtracts the value of the entry and $\delta^{-nd}$ from the other entries in the first row, thus replacing them with $\delta^{-nd}$.</p>
+<p>Then, we apply the layer below $1/\delta$ times for $k = 0, \delta, 2\delta, \dots, 1 - \delta$:</p>
+<p>$
+\mathbf{Z} \mapsto \mathbf{Z} + e^{(1)} \phi((e^{(1)})^T \mathbf{Z} - k\delta \mathbf{1}_n^T), \quad \phi(t) =
+\begin{cases}
+0 &amp; t &lt; 0 \text{ or } t \geq \delta \\
+-t &amp; 0 \leq t &lt; \delta.
+\end{cases}
+$</p>
+<p>$(e^{(1)})^T \mathbf{Z} - k\delta \mathbf{1}_n^T$ extracts the first row of $\mathbf{Z} - k\delta \mathbf{1}_n^T$. Consider one of the entries in the row and let it be denoted as $m$. If $m$ in $[0, \delta)$, then $m + k\delta$ in $[k\delta, (k + 1)\delta) = [k\delta, k\delta + \delta)$.</p>
+<p>Note that both $\phi$'s used in this construction are piecewise linear functions with three pieces, and at least one of them are constant. Thus, both $\phi$'s are in $\Phi$. We can repeat the same thing for the other rows, and at the end we will get a map from $\mathbb{R}^{d \times n}$ to $\mathcal{G}_\delta^+$.</p>
 </div>
 </div>
 </div>
