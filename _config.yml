@@ -2,15 +2,17 @@
 # Main Jekyll Configuration
 # -------------------------
 title: Johann Leidenfrost
-tagline: Academic & Data Science Portfolio
+tagline: Personal Website and Technical Blog
 description: >-
-  Personal website and technical blog focusing on machine learning, math, and data science.
+  Personal website and technical blog focusing on machine learning.
 url: "https://johannleidenfrost.github.io"
 
 # Author Information
 author:
   name: Johann Leidenfrost
-  email: "your.email@example.com"
+  email: "johann@leidenfrost.pro"
+
+avatar: '/assets/img/profile.jpg'
 
 # Social Links (for footer/sidebar)
 github:
@@ -30,6 +32,12 @@ math: true
 
 # Pagination
 paginate: 10
+
+# Collections (for sidebar tabs)
+collections:
+  tabs:
+    output: true
+    sort_by: order
 
 # -------------------------
 # Markdown & Build Settings
@@ -52,4 +60,3 @@ exclude:
   - Gemfile.lock
   - _legacy/
   - README.md
-  - task.md
