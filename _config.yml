@@ -1,0 +1,62 @@
+# -------------------------
+# Main Jekyll Configuration
+# -------------------------
+title: Johann Leidenfrost
+tagline: Personal Website and Technical Blog
+description: >-
+  Personal website and technical blog focusing on machine learning.
+url: "https://johannleidenfrost.github.io"
+
+# Author Information
+author:
+  name: Johann Leidenfrost
+  email: "johann@leidenfrost.pro"
+
+avatar: '/assets/img/profile.jpg'
+
+# Social Links (for footer/sidebar)
+github:
+  username: johannleidenfrost
+twitter:
+  username: ""
+linkedin:
+  username: "johannleidenfrost" # Update with your exact LinkedIn handle
+
+# -------------------------
+# Theme Settings (Chirpy)
+# -------------------------
+theme: jekyll-theme-chirpy
+
+# Enable MathJax natively in Chirpy for $ inline and $$ block equations
+math: true
+
+# Pagination
+paginate: 10
+
+# Collections (for sidebar tabs)
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+# -------------------------
+# Markdown & Build Settings
+# -------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: mathjax
+
+plugins:
+  - jekyll-paginate
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+
+# Exclude these files from the Jekyll build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - _legacy/
+  - README.md
