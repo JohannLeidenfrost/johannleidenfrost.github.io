@@ -21,8 +21,7 @@ This blog post is for anyone interested in attributive interpretability applied 
 
 For a sneak peek of the motif matching results, [Figure 1](#fig-1) shows some of the motifs the model discovered (left) compared to known, experimentally validated transcription factor binding sites (right) (Ovek Baydar et al., 2026). By applying the expected gradients method carefully, we extracted motifs that match closely with known binding sites, the presence of which drives enhancer activity. This is a critical result confirming that the model, at least in part, anchors its predictions in biological rules.  
 ![motifs sneak peek](assets/img/2026-05-18-integrated-gradients-for-DNA-foundation-models/motifs_sneak_peek.png){: id="fig-1" width="800" height="1175" }
-_Figure 1: Discovered motifs compared to known motifs in JASPAR database._
-
+_Figure 1: Discovered motifs compared to known motifs in JASPAR database (Ovek Baydar et al., 2026)._
 
 ### Summary
 
