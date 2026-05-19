@@ -196,7 +196,7 @@ In [Figure 9](#fig-9), you can see the attributions using the jittered baseline 
 ![attribution heatmap jittered baseline sorted by true activity](assets/img/2026-05-18-integrated-gradients-for-DNA-foundation-models/attributions_heatmap_sequences.png){: id="fig-9" width="800" height="580" }
 _Figure 9: Attribution scores using the jittered baseline for 200 sequences, sorted by true enhancer activity._
 
-The attributions are more concentrated around the middle for the sequences with high enhancer activity ([Figure 9](#fig-9)). This can give us some confidence in the validity of the jittered baseline for identifying sequences with high enhancer activity because all sequences were centred around the part of the sequence with the highest regulatory activity (de Almeida et al., 2022).
+The attributions are more concentrated around the middle for the sequences with high enhancer activity ([Figure 9](#fig-9)). This can give us some confidence in the validity of the jittered baseline for identifying sequences with high enhancer activity because all enhancer sequences were centred around the part of the sequence with the highest regulatory activity (de Almeida et al., 2022).
 
 The majority of attributions are positive. This is not surprising as we already saw in the section on [Baseline Visualisations](#baseline-visualisations): all jittered embeddings lead to predictions lower than the mean and median predictions on the target sequences (see [Figure 7](#fig-7)).
 
