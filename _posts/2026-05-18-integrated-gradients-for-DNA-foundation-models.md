@@ -65,7 +65,7 @@ From the test set, we selected a random subset of 200 sequences on which we eval
 
 Saliency maps, an early gradient-based attribution method, work by taking the gradient of the model’s output with respect to its input (Simonyan et al., 2014). To understand the intuition behind this, take the example of image classification. An image is made of pixels, so each pixel is one feature of the model input. The gradient of the model output represents how much a tiny change in a specific input feature would change the output. If this change is large, then this feature must be important. However, the problem is that gradients can saturate: for instance, a dog detection model could be so confident that an image contains a dog that no change in any single feature would lead to a significant change in the model’s prediction, thus leading the saliency map to output that no feature is particularly important. Integrated gradients uses the concept of a baseline to solve this problem. 
 
-The baseline is an input to the model that is supposed to represent the absence of any features. Integrated gradients aims to explain the change in model prediction at the input of interest (from now on referred to as the target input) and the baseline.
+The baseline is an input to the model that is supposed to represent the absence of any features. Integrated gradients aims to explain the change in model prediction at the input of interest (from now on referred to as the target input) and at the baseline.
 
 #### Intuition
 
@@ -172,7 +172,7 @@ _Figure 7: Distribution of model predictions at each baseline. Most baselines yi
 
 The average predictions at the baselines are lower than those for the original sequences for all baselines except the training subset baseline. Given this, the attributions for these baselines are likely to be majority positive in order to explain the shift from the lower prediction at the baseline to the higher prediction at the target sequence. Even though the embedding values of the jittered baselines are out of distribution as seen in [Figure 6](#fig-6), the predictions are not. The zero and overall mean baselines have the same prediction, irrespective of the target sequence, meaning attribution results on these baselines across different sequences might be more directly comparable.
 
-If you are interested in seeing how the model predictions evolve across interpolation from baseline to target sequence, see [Appendix B](#appendix-b-predictions-across-interpolation) ([Figure B1](#fig-b1)). It shows the model's prediction landscape between the baselines and the real sequences is highly non-linear and dependent on the baseline.
+If you are interested in seeing how the model predictions evolve across interpolation from baseline to target sequence, see [Appendix B](#appendix-b-predictions-across-interpolation) ([Figure B1](#fig-b1)). It shows that the model's prediction landscape between the baselines and the real sequences is highly non-linear and dependent on the baseline.
 
 #### Convergence Analysis
 
@@ -216,11 +216,11 @@ Before calculating the AUC, we also min-max normalise the x axis for each of the
 
 Importantly, we perform the ablation test on the intersection of converged sequences for all the baselines (because attributions without convergence are unreliable). It is necessary to do the ablations on the same sequences for each of the baselines due to selection bias: the AUC is strongly affected by the prediction at the unablated sequence. If some baselines only converge for sequences where the starting prediction is low, then they may have an advantage in the ablation tests when it comes to ablating positive attributions.
 
-We note that ablation tests only reveal whether the rank of the attributions is correct, but it does not test the magnitude of attributions. This is because the magnitude of the change in model prediction upon ablation of a feature depends on the baseline used for ablation.
+We note that ablation tests only reveal whether the rank of the attributions is correct, but they do not test the magnitude of attributions. This is because the magnitude of the change in model prediction upon ablation of a feature depends on the baseline used for ablation.
 
 #### Notes on the Replacement Embedding
 
-The replacement embedding we use for the ablations should be the same for every attribution baseline, so that the AUCs are comparable. Some replacement embeddings behave differently than others (as we have seen with the attribution baselines), so some may lead to much steeper drops over the course of ablation than others. Hence, the replacement embedding should be the same.
+The replacement embedding we use for the ablations should be the same for every attribution baseline, so that the AUCs are comparable. This is because some replacement embeddings behave differently than others (as we have seen with the attribution baselines), so some may lead to much steeper drops over the course of ablation than others.
 
 Additionally, the replacement embedding should not match any of the attribution baselines, otherwise it will result in circular reasoning. Integrated gradients shows how much a specific feature contributes to the prediction as the sequence moves from baseline to input. Hence, it is likely that, when replacing the feature by the attribution baseline, the prediction will change according to the attribution. While non-linear feature interactions mean single-feature ablation does not necessarily mirror integrated gradients’ simultaneous interpolation, using identical baselines can still bias the evaluation. So, when using the same embedding as an attribution baseline and a replacement embedding during ablation, an ablation test would be more of a confirmation that the attributions are calculated correctly rather than an estimate of how good the attributions are.
 
@@ -297,7 +297,7 @@ The equivalent plot for some of the negative patterns is in [Figure 15](#fig-15)
 ![JASPAR matches negative patterns selection](assets/img/2026-05-18-integrated-gradients-for-DNA-foundation-models/neg_jaspar_matches_0_2.png){: id="fig-15" width="800" height="608" }
 _Figure 15: Selected matches between negative TF-MoDISco patterns (left) and known JASPAR transcription factor binding sites (right)._
 
-Looking at [Figure 15](#fig-15) and FlyBase reveals that, of the transcription factors associated to the matched binding sites above, only ttk is a repressor. vfl is an activator while vnd can act as either one depending on the context (The FlyBase Consortium, 2002). Concerning vfl, it should be mentioned the binding site is very similar to another binding site called esg, which is a repressor (Ovek Baydar et al., 2026). Hence, the model did recognise a binding site for a repressor in ttk, but the rest of the results are more ambiguous.
+Looking at [Figure 15](#fig-15) and FlyBase reveals that, of the transcription factors associated with the matched binding sites above, only ttk is a repressor. vfl is an activator while vnd can act as either one depending on the context (The FlyBase Consortium, 2002). Concerning vfl, it should be mentioned the binding site is very similar to another binding site called esg, which is a repressor (Ovek Baydar et al., 2026). Hence, the model did recognise a binding site for a repressor in ttk, but the rest of the results are more ambiguous.
 
 The JASPAR matches for all patterns can be found in [Appendix G](#appendix-g-jaspar-motif-matches). In this section, we showed only the clearest matches – many of the matches found by the algorithm do not look like genuine matches because the magnitudes of the information content do not match. This is likely because the Pearson correlation only looks at linear relationships and does not consider whether the magnitudes of the variables match.
 
