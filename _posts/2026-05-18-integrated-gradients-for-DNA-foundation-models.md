@@ -57,7 +57,7 @@ We fine-tuned the 8M NTv3 model on the DeepSTARR chromosome training split publi
 Fine-tuning leads to performance comparable to DeepSTARR, measured by a Pearson correlation coefficient (PCC) of 0.65 and $R^2$ of 0.46 on the held out test set ([Figure 3](#fig-3)). The original DeepSTARR CNN model achieved a PCC of 0.68, which is near the upper bound of PCC=0.73 between two technical replicates (de Almeida et al., 2022).  
 ![predictions vs ground truth](assets/img/2026-05-18-integrated-gradients-for-DNA-foundation-models/predictions_vs_ground_truth.png){: id="fig-3" width="800" height="800" }
 _Figure 3: NTv3 predictions vs. ground truth enhancer activity._  
-From the test set, we selected a random subset of 200 sequences on which we evaluate the quality of the attributions resulting from different baselines. Having found the baseline resulting in the best attributions on this subset, we use this baseline to find the attributions on the entire test set and extract attribution-enriched motifs from these attributions.
+From the test set, we select a random subset of 200 sequences on which we evaluate the quality of the attributions resulting from different baselines. Having found the baseline resulting in the best attributions on this subset, we use this baseline to find the attributions on the entire test set and extract attribution-enriched motifs from these attributions.
 
 ### Integrated Gradients
 
@@ -198,7 +198,7 @@ _Figure 9: Attribution scores using the jittered baseline for 200 sequences, sor
 
 The attributions are more concentrated around the middle for the sequences with high enhancer activity ([Figure 9](#fig-9)). This can give us some confidence in the validity of the jittered baseline for identifying sequences with high enhancer activity because all sequences were centred around the part of the sequence with the highest regulatory activity (de Almeida et al., 2022).
 
-The majority of attributions are positive. This is not surprising as we already saw in the section on [Baseline Visualisations](#baseline-visualisations): all jittered embedding baselines lead to predictions lower than the mean and median predictions on the target sequences (see [Figure 7](#fig-7)).
+The majority of attributions are positive. This is not surprising as we already saw in the section on [Baseline Visualisations](#baseline-visualisations): all jittered embeddings lead to predictions lower than the mean and median predictions on the target sequences (see [Figure 7](#fig-7)).
 
 ### Ablation Tests
 
