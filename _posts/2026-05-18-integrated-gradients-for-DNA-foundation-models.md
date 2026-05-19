@@ -45,8 +45,8 @@ In this article, we explore the adaptations needed for applying integrated gradi
 
 As a model, we chose the pre-trained Nucleotide Transformer 3, specifically the smallest 8M parameter variant, so we could easily fine-tune and compute attributions at single nucleotide resolution (Boshar et al., 2025).
 
-When using integrated gradients, we do not input sequences directly into the model, but we feed it embeddings. The embeddings, matrices of shape sequence length by embedding dimension, are how the model represents DNA sequences. Specifically, the model is fed an interpolation between the embedding of some DNA sequence and a so-called baseline embedding. For more details on what this means, see section [Integrated Gradients](#integrated-gradients). [Figure 2](#fig-2) (adapted from the NTv3 paper) shows the architecture of the Nucleotide Transformer 3 model, including where the integrated gradients input is inserted (Boshar et al., 2025). ![model diagram](assets/img/2026-05-18-integrated-gradients-for-DNA-foundation-models/model_diagram.png){: id="fig-2" width="800" height="350" }
-_Figure 2: Diagram of NTv3 with integrated gradients input (Boshar et al., 2025)._
+When using integrated gradients, we do not input sequences directly into the model, but we feed it embeddings. The embeddings, matrices of shape sequence length by embedding dimension, are how the model represents DNA sequences. Specifically, the model is fed an interpolation between the embedding of some DNA sequence and a so-called baseline embedding. For more details on what this means, see section [Integrated Gradients](#integrated-gradients). [Figure 2](#fig-2) shows the architecture of the Nucleotide Transformer 3 model, including where the integrated gradients input is inserted (Boshar et al., 2025). ![model diagram](assets/img/2026-05-18-integrated-gradients-for-DNA-foundation-models/model_diagram.png){: id="fig-2" width="800" height="350" }
+_Figure 2: Diagram of NTv3 with integrated gradients input. Adapted from Boshar et al., 2025._
 
 #### Dataset and Training
 
