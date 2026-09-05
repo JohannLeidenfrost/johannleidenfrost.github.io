@@ -83,7 +83,7 @@ Formally, integrated gradients is defined as follows (Sundararajan et al., 2017)
 $$\begin{equation}
   \text{IntegratedGrads}_i(x) ::= (x_i - x_i') \times \int_{\alpha=0}^{1} \frac{\partial F(x' + \alpha(x - x'))}{\partial x_i} \, d\alpha
 \end{equation}$$
-$F$ is the model, $x$ is the input, $x'$ is the baseline, $i$ is the index of the $i$’th input feature, $\frac{\partial F(x)}{\partial x}$ is the gradient of $F(x)$ in the direction of the $i$’th input feature, and $\alpha$ is the interpolation parameter. The integral is the accumulation of gradients from the baseline to the target input; it calculates the average gradient between the baseline and the target input for feature $i$. We multiply by $(x_i - x_i’)$, the distance between the value of feature $i$ at the target input and at the baseline, to get the total change in the prediction caused by this feature. Beyond the original integrated gradients paper, there are other research papers and blog posts that delve further into the theory and how to use integrated gradients for specific applications (Sturmfels et al., 2020; Xu et al., 2020).
+$F$ is the model, $x$ is the input, $x'$ is the baseline, $i$ is the index of the $i$’th input feature, $\frac{\partial F(x)}{\partial x_i}$ is the gradient of $F(x)$ in the direction of the $i$’th input feature, and $\alpha$ is the interpolation parameter. The integral is the accumulation of gradients from the baseline to the target input; it calculates the average gradient between the baseline and the target input for feature $i$. We multiply by $(x_i - x_i’)$, the distance between the value of feature $i$ at the target input and at the baseline, to get the total change in the prediction caused by this feature. Beyond the original integrated gradients paper, there are other research papers and blog posts that delve further into the theory and how to use integrated gradients for specific applications (Sturmfels et al., 2020; Xu et al., 2020).
 
 #### Checking Attribution Validity
 
@@ -189,7 +189,7 @@ _Figure 8: Attribution scores for a single sequence across all baselines. Nucleo
 
 The attributions are relatively consistent across the baselines. As seen in [Figure 8](#fig-8), nucleotide positions 50-60 have high attributions across all baselines. The positions with the high attributions correspond to the subsequence TGATAA. As we will see in the section on [Motif Analysis](#motif-analysis), GATA has been shown to be an important enhancer motif in previous literature (de Almeida et al., 2022). The jittered baseline leads to faint attributions compared to the rest.
 
-Note that even if the error ratio of all the attributions satisfies the threshold, there can still be qualitative differences between them. The completeness theorem only verifies that the sum of the attributions approximately matches the change in model predictions, but it does not verify that the distribution of the attributions across features is correct.
+Note that even if the error ratio of all the attributions satisfies the threshold, there can still be qualitative differences between them. The completeness axiom only verifies that the sum of the attributions approximately matches the change in model predictions, but it does not verify that the distribution of the attributions across features is correct.
 
 In [Figure 9](#fig-9), you can see the attributions using the jittered baseline for the 200 sequences in the subset selected for attribution analysis sorted by the true enhancer activity.
 
@@ -390,9 +390,9 @@ Xu, S., Venugopalan, S., & Sundararajan, M. (2020, June). Attribution in Scale a
 #### Appendix B: Predictions Across Interpolation
 
 ![model predictions along interpolation path](assets/img/2026-05-18-integrated-gradients-for-DNA-foundation-models/predictions_over_interpolation.png){: id="fig-b1" width="800" height="525" }
-_Figure B1: Model predictions along the interpolation path from baseline to target sequence for each baseline._
+_Figure B1: Model predictions along the interpolation path from baseline to a single target sequence for each baseline._
 
-The model's prediction landscape between the baselines and the real sequences is highly non-linear and dependent on the baseline. 
+The model's prediction landscape between the baselines and the real sequences is highly non-linear and dependent on the baseline.
 
 #### Appendix C: Convergence Analysis
 
