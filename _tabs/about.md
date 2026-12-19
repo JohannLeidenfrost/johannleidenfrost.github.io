@@ -7,7 +7,7 @@ order: 1
 
 # Hi, I'm Johann!
 
-I'm an aspiring **Machine Learning Researcher**. I want to use this space to share a few of the things I am doing as I try to get better at machine (and perhaps one day human) learning.
+I'm an aspiring **Machine Learning Researcher**. I want to use this space to share a few of the things I am doing as I try to get better at machine learning.
 
 I hope you find this interesting!
 
